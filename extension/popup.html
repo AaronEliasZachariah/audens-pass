@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audens Pass</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="step.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="9" fill="#2449e8"/>
+    <path d="M6 24 14 8h4l8 16h-5l-5-10-5 10zM16 19l2.5 5h-5z" fill="white"/>
+  </svg>Audens Pass</header>
+  <main aria-live="polite" aria-atomic="true">
+    <p id="site">Current tab</p>
+    <h1 id="heading">Checking the sign-in step</h1>
+    <p id="status">Leave this tab open.</p>
+    <section id="confirm" hidden>
+      <label><input type="checkbox" id="match" autocomplete="off">I checked the site and the account shown in the form.</label>
+      <button id="go" disabled>Continue</button>
+    </section>
+  </main>
+  <footer>Runs only when you open this popup. Checks field state without reading your password.</footer>
+</body>
+</html>

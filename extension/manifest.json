@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Audens Pass",
+  "version": "0.1.0",
+  "description": "Confirm one supported step after your password manager fills the sign-in form.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Audens Pass",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

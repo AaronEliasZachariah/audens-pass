@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audens-pass"
+version = "0.2.0"
+description = "Local MCP access broker for the Audens Pass QA release sandbox"
+readme = "README.md"
+authors = [{name = "Audens Labs"}]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==1.30.0",
+    "pywin32==311; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://audens-pass.robust-reed-0627.chatgpt.site"
+
+[project.scripts]
+audens-pass = "audens_pass.entry:owner"
+audens-pass-mcp = "audens_pass.entry:adapter"
+audens-pass-check = "audens_pass.entry:check"
+
+[tool.setuptools]
+packages = ["audens_pass"]
