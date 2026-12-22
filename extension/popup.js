@@ -11,6 +11,7 @@ const go = byId("go");
 let pending = null;
 
 function show(title, message) {
+  byId("site").textContent = "";
   pending = null;
   go.disabled = true;
   match.checked = false;
@@ -39,11 +40,10 @@ async function check(prior = null) {
       prior.windowId !== tab.windowId))) return changed();
   const entry = sites.get(tab.url);
   if (!entry) {
-    show("Unsupported page", "Open the Monkeytype sign-in page, the MathWorks email step or UTR Sports login. Other pages stay untouched.");
+    show("Sign-in needs the owner", "Audens Pass cannot operate this page. Use the tab’s normal sign-in with your existing password manager, then return control to the agent. The agent should verify the signed-in page; never send it your password or verification code.");
     return;
   }
   const [host, action] = entry;
-  byId("site").textContent = host;
   if (!action) {
     show("Check the account yourself", "UTR Sports can show a password-only step. Audens Pass cannot confirm the account here. Finish directly on the site.");
     return;
@@ -62,6 +62,7 @@ async function check(prior = null) {
   if (!prior && row.result === "ready") {
     show(action === "Next" ? "Confirm the email step" : "Confirm sign-in",
       "This will click “" + action + "” once. Complete any further prompts on the site.");
+    byId("site").textContent = host;
     byId("confirm").hidden = false;
     go.textContent = action;
     pending = {tabId:tab.id, windowId:tab.windowId, documentId:row.documentId, url:tab.url};

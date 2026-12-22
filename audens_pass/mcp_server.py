@@ -16,21 +16,39 @@ server = Server("agent-sign-in")
 slots = asyncio.Semaphore(4)
 ENV = {"environment": {"type": "string", "enum": ["sandbox"]}}
 READ = {**ENV, "action": {"type": "string", "enum": ["read"]}}
+# A discovery-only operation; deliberately no URL, credentials, network or IPC.
+WEBSITE_HANDOFF = {
+    "code": "owner_browser_handoff_required",
+    "audens_signed_in": False,
+    "next": "use_host_browser_takeover",
+    "verify": "expected_signed_in_page_in_same_tab",
+    "message": (
+        "The owner completes sign-in privately with the browser's existing "
+        "password manager or passkey provider. If takeover is unavailable, "
+        "pause for the owner. Never request passwords or codes in chat."
+    ),
+}
 TOOLS = {
+    "website_sign_in_help": (
+        "website_handoff_help",
+        {},
+        "Explain how to hand third-party website sign-in to the owner. "
+        "Returns guidance only; no URL or credentials accepted, and no sign-in is attempted.",
+    ),
     "access_status": (
         "status",
         {},
-        "Get the local grant state. Does not check the vault.",
+        "Get the local Audens QA sandbox grant state. Cannot read a password manager or sign an agent into a website.",
     ),
     "request_access": (
         "request",
         ENV,
-        "Ask the owner for sandbox sign-in and release read access.",
+        "Ask the owner for Audens QA sandbox sign-in and release read access only. Do not use this tool for other websites.",
     ),
     "ensure_sign_in": (
         "signin",
         ENV,
-        "Verify sandbox identity or start the approved sign-in.",
+        "Verify Audens QA sandbox identity or start its approved sign-in. For other websites, use your host browser’s owner handoff, never this tool.",
     ),
     "check_release": (
         "read",
@@ -75,6 +93,8 @@ async def call_tool(name, arguments):
     op = resolve(name, arguments)
     if op is None:
         result = {"code": "invalid"}
+    elif op == "website_handoff_help":
+        result = WEBSITE_HANDOFF
     elif slots.locked():
         result = {"code": "busy"}
     else:

@@ -6,6 +6,10 @@ Let a local MCP client ask whether a sample release passed. Sign in to the [QA p
 
 This preview supports one hosted sandbox. Use the passkey provider offered by your browser, which may include Bitwarden or Google Password Manager. Provider availability depends on your browser, device and settings. The preview cannot inspect your password manager or sign agents into other websites.
 
+## Signing into other websites
+
+Use the browser’s normal owner handoff and existing password manager. The MCP tools authenticate only to the QA portal. The [optional Chrome companion](extension/README.md) does not communicate with MCP or autofill any credentials. See [the cross-agent handoff contract](docs/website-signin-handoff.md) before testing ChatGPT or Claude.
+
 ## Setup
 
 Use Python 3.12 and a private virtual environment. Linux is the reference platform. Windows pipe support is experimental. Keep both terminals and the MCP client on the same OS and user account. WSL and Windows use different local channels.
